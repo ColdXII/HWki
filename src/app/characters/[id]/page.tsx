@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { characters } from "@/data/characters";
 import { SkinViewer } from "@/components/skin-viewer";
@@ -6,8 +7,8 @@ import { CharacterTabs } from "@/components/character-tabs";
 import { BuildTab } from "@/components/build-tab";
 import { ProfileTab } from "@/components/profile-tab";
 import { SkillsTab } from "@/components/skills-tab";
-import { StatsTab } from "@/components/stats-tab"; // Edit 1
-import { getDetails } from "@/data/details"; // Edit 1
+import { StatsTab } from "@/components/stats-tab";
+import { getDetails } from "@/data/details";
 import { CustomBuildProvider } from "@/components/custom-build";
 import { asset } from "@/lib/asset";
 
@@ -28,7 +29,7 @@ export default async function CharacterPage({
   const char = characters.find((c) => c.id === id);
   if (!char) notFound();
 
-  // Edit 2: load this character's extra data (stats, and more later)
+  // Load this character's extra data (stats, builds, etc.)
   const extra = getDetails(char.id);
   const ATK_KEY = {
     "Melee ATK": "meleeAtk",
@@ -69,45 +70,51 @@ export default async function CharacterPage({
         </div>
       </div>
 
-      <CustomBuildProvider>
-        <CharacterTabs
-          tabs={[
-            // Edit 3: this is the Stats line that changed
-            {
-              key: "build",
-              label: "Build",
-              content: <BuildTab details={extra} charId={char.id} />,
-            },
-            {
-              key: "profile",
-              label: "Profile",
-              content: <ProfileTab char={char} details={extra} />,
-            },
-            {
-              key: "skills",
-              label: "Skills",
-              content: <SkillsTab details={extra} />,
-            },
-            {
-              key: "stats",
-              label: "Stats",
-              content: (
-                <StatsTab
-                  details={extra}
-                  startGrade={char.rarity}
-                  basicAtk={basicAtk}
-                  characterId={char.id}
-                />
-              ),
-            },
-            {
-              key: "skin",
-              label: "Skin",
-              content: <SkinViewer char={char} skins={extra.skins} />,
-            },
-          ]}
-        />
-      </CustomBuildProvider>
+      {/* Suspense is required because CustomBuildProvider / CharacterTabs use useSearchParams */}
+      <Suspense
+        fallback={
+          <p className="text-sm text-muted-foreground">Loading builds…</p>
+        }
+      >
+        <CustomBuildProvider>
+          <CharacterTabs
+            tabs={[
+              {
+                key: "build",
+                label: "Build",
+                content: <BuildTab details={extra} charId={char.id} />,
+              },
+              {
+                key: "profile",
+                label: "Profile",
+                content: <ProfileTab char={char} details={extra} />,
+              },
+              {
+                key: "skills",
+                label: "Skills",
+                content: <SkillsTab details={extra} />,
+              },
+              {
+                key: "stats",
+                label: "Stats",
+                content: (
+                  <StatsTab
+                    details={extra}
+                    startGrade={char.rarity}
+                    basicAtk={basicAtk}
+                    characterId={char.id}
+                  />
+                ),
+              },
+              {
+                key: "skin",
+                label: "Skin",
+                content: <SkinViewer char={char} skins={extra.skins} />,
+              },
+            ]}
+          />
+        </CustomBuildProvider>
+      </Suspense>
     </div>
   );
 }

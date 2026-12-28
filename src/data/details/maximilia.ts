@@ -46,8 +46,8 @@ export const maximilia: CharacterDetails = {
 
   builds: [
     {
-      id: "late-game",
-      name: "Late Game",
+      id: "late-game-1",
+      name: "Late Game 1",
       recommended: true,
       note: "Substats Priority:\n1. Crit Rate\n2. Melee Attack",
       weapon: { id: "kaiserstolz", level: 60, dupe: 5 },
@@ -84,6 +84,59 @@ export const maximilia: CharacterDetails = {
         },
         {
           set: "reckoning-of-sin-ex",
+          slot: "right",
+          level: 25,
+          subs: [
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "meleeAtk", type: "percent", value: 5 },
+          ],
+        },
+      ],
+      generalTraits: [],
+      might: [
+        { id: "protection", level: 5 },
+        { id: "frost", level: 5, optional: true },
+      ],
+    },
+    {
+      id: "late-game-1",
+      name: "Late Game 2",
+      note: "Substats Priority:\n1. Crit Rate\n2. Melee Attack",
+      weapon: { id: "kaiserstolz", level: 60, dupe: 5 },
+      stigmas: [
+        {
+          set: "jesters-mask-ex",
+          slot: "top",
+          level: 25,
+          subs: [
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+          ],
+        },
+        {
+          set: "jesters-mask-ex",
+          slot: "left",
+          level: 25,
+          subs: [
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+          ],
+        },
+        {
+          set: "jesters-mask-ex",
+          slot: "bottom",
+          level: 25,
+          subs: [
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "critRate", type: "percent", value: 5 },
+          ],
+        },
+        {
+          set: "jesters-mask-ex",
           slot: "right",
           level: 25,
           subs: [

@@ -186,7 +186,81 @@ export const weapons: Weapon[] = [
           ]
         },
       },
-    
+    // == Charlotte ==
+      {
+        id: "unfading-compassion",
+        name: "Unfading Compassion",
+        grade: "EX",
+        type: "Mana Shard",
+        icon: "/weapons/unfading-compassion.webp",
+
+        mainStat: { stat: "meleeAtk", type: "flat", value: { lv1: 12.1, lv60: 77 } },
+        subStats: [{ stat: "critRate", type: "percent", value: { lv1: 7.7, lv60: 49 } }],
+
+        unique: {
+          name: "Nanny Maid's Mindset",
+          description: `During battle, increases AP Recovery by {apRecovery}.
+          At the start of battle, increases SPD by {spd}%. This effect expires at the end of your turn.`,
+          values: { 
+            apRecovery: [50, 55, 60, 65, 70],
+            spd: [250, 275, 300, 325, 350],
+          },
+          effects: [
+            { stat: "apRecovery", type: "flat", valueKey: "apRecovery", battleOnly: true },
+            { stat: "spd", type: "percent", valueKey: "spd", battleOnly: true },
+          ]
+        },
+
+        exclusive: {
+          characterId: "charlotte",
+          name: "Charlotte Signature: Nanny's Grace",
+          description: `On attack, increases allies Crit DMG by 10%. Stacks up to 10 times.
+          If Base Crit Rate is 80% or higher at the start of battle, reduces all enemies' Slash DEF by 700 and grants allies 30 AP.
+          When an ally attacks, they gain 20 AP until the end of that turn.`,
+          effects: [
+            { stat: "critDmg", type: "percent", value: 10, maxStacks: 10, stackKey: "nannys-grace", stackLabel: "On attack", battleOnly: true },
+          ]
+        },
+      },
+    // == Clara ==
+      {
+        id: "unwavering-oath",
+        name: "Unwavering Oath",
+        grade: "EX",
+        type: "Mana Shard",
+        icon: "/weapons/unwavering-oath.webp",
+
+        mainStat: { stat: "meleeAtk", type: "flat", value: { lv1: 12.1, lv60: 77 } },
+        subStats: [{ stat: "critRate", type: "percent", value: { lv1: 7.7, lv60: 49 } }],
+
+        unique: {
+          name: "Combat Maid's Mindset",
+          description: `During battle, increases Crit DMG by {critDmg}%
+          During battle, increases Slash Boost by {slashBoost}%.`,
+          values: { 
+            critDmg: [50, 100, 150, 200, 250],
+            slashBoost: [30, 60, 90, 120, 150],
+          },
+          effects: [
+            { stat: "critDmg", type: "percent", valueKey: "critDmg", battleOnly: true },
+            { stat: "slashBoost", type: "percent", valueKey: "slashBoost", battleOnly: true },
+          ]
+        },
+
+        exclusive: {
+          characterId: "clara",
+          name: "Clara Signature: Myth's End",
+          description: `On attack, increases allies Crit DMG by 10%. Stacks up to 10 times.
+          If Base Crit Rate is 80% or higher at the start of battle, increases allies Melee ATK by 150%, Slash Boost by 150%, and Crit DMG by 250%.
+          On attack, applies [Mythslayer] to the target for 1 turn.
+          
+          - [Mythslayer]: Increases DMG taken by 1% per 10.000 Max HP, up to 100%.
+          This effect also applies to the additional DMG from [Myth Cleaver].`,
+          effects: [
+            { stat: "critDmg", type: "percent", value: 10, maxStacks: 10, stackKey: "myths-end", stackLabel: "On attack", battleOnly: true },
+          ]
+        },
+      },
     // == Cora ==
       {
         id: "orbina",
@@ -1816,8 +1890,9 @@ export const weapons: Weapon[] = [
 
         unique: {
           name: "Silent Wings",
-          description: `During combat, Crit Rate increases by 20/25/30/35/40%.
-          While it is your turn, enemies afflicted with [Slow] are visible. If you attack and at least one enemy has the [Slow] effect, your Slash Boost and Poison Boost each increase by {boost}% until the end of the turn.`,
+          description: `During combat, Crit Rate increases by {critRate}%.
+          During your turn, enemies affected by [Slow] are visible.
+          On a successful hit against an enemy affected by [Slow], increases your Slash Boost and Poison Boost by {boost}% each until the end of the turn.`,
           values: { 
             critRate: [20, 25, 30, 35, 40],
             boost: [40, 50, 60, 70, 80],
@@ -1832,12 +1907,15 @@ export const weapons: Weapon[] = [
         exclusive: {
           characterId: "samarika",
           name: "Samarika Signature: Owl Huntress",
-          description: `At the start of battle, gains 30 AP and increases Slash Boost and Poison Boost by 12% of Base Evade. This bonus can reach up to 30%.
-          When successfully hitting an enemy afflicted with [Slow] during your turn, deal Additional Poison DMG equal to 9% of Base Melee ATK × the total AP spent on skills that turn. This Additional DMG can Crit.
-          The Additional Slash DMG dealt by [Fang of the Swamp] can also Crit. After using this skill, its cooldown is reduced by 2 rounds and you recover 55 AP.
-          Cooldown reduction and AP recovery effect can trigger once every 2 rounds.`,
+          description: `At the start of battle, gains AP equal to 10% of Base Evade and increases Crit Rate by 10% of Base Evade.
+          On a successful hit against a target affected by [Slow], deals Additional Poison DMG equal to 100% of the combined Melee ATK and Evade, then applies [Swamp Poison].
+          On a successful hit against a target affected by [Swamp Poison], deals Additional Poison DMG equal to 200% of the accumulated [Swamp Poison] value. This Additional Poison DMG increases based on your Crit DMG.
+          During battle, after using [Fang of the Swamp], reduces its cooldown by 2R and refunds 55 AP. The cooldown reduction and AP refund can activate up to 2 times per round.
+          
+          - [Swamp Poison]: Accumulates a [Swamp Poison] value equal to 100% of the caster's Evade.
+          Newly accumulated [Swamp Poison] values from this effect are affected by the caster's Additional DMG Boost and Poison Boost.
+          At the end of each turn, affected targets take Additional Poison DMG equal to 100% of the accumulated [Swamp Poison] value. Effects of the same name stack up to 20 times.`,
           effects: [
-            { stat: "startAp", type: "flat", value: 30, battleOnly: true },
           ]
         },
       },

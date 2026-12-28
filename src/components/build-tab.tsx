@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -30,6 +31,7 @@ import { getTrait, traits } from "@/data/traits";
 import { getMight, mightSkills } from "@/data/might";
 import { useCustomBuild } from "@/components/custom-build";
 import { asset } from "@/lib/asset";
+import { buildShareUrl } from "@/lib/build-share";
 
 // Card colors for each grade (A green, S blue, SS purple, EX yellow)
 const GRADE_BADGE: Record<string, string> = {
@@ -47,15 +49,13 @@ const GRADE_CARD: Record<string, string> = {
 
 // ===== HELPERS =====
 
-// At most one decimal, without a trailing .0
 const num = (n: number) => String(Number(n.toFixed(1)));
 
-// "Ranged ATK +5%" or "Starting AP +5"
+// "percentage" or "flat"
 const fmtEffect = (e: TraitEffect) =>
   `${label(e.stat)} ${e.value > 0 ? "+" : ""}${num(e.value)}${e.type === "percent" ? "%" : ""}`;
 
 
-// Clean multiline trait description for display
 const cleanTraitDesc = (d?: string) =>
   d
     ?.split("\n")
@@ -1195,7 +1195,7 @@ export function BuildTab({
   charId?: string;
 }) {
   const builds = details.builds ?? [];
-  const { custom, setCustom } = useCustomBuild();
+  const { custom, setCustom, fromShare } = useCustomBuild();
   const [picker, setPicker] = useState<
     | null
     | { type: "stigma"; index: number }
@@ -1204,11 +1204,19 @@ export function BuildTab({
     | { type: "stigmaEdit"; index: number }
     | { type: "might"; index: number }
   >(null);
+  const [copied, setCopied] = useState(false);
 
-  // Opens on the recommended build, or the first one
+  // Prefer shared/custom, else recommended, else first
   const [buildId, setBuildId] = useState(
-    (builds.find((b) => b.recommended) ?? builds[0])?.id ?? "",
+    () => (custom ? "custom" : (builds.find((b) => b.recommended) ?? builds[0])?.id ?? ""),
   );
+
+  // When a shared link loads the custom build after first paint
+  useEffect(() => {
+    if (custom && fromShare) setBuildId("custom");
+  }, [custom, fromShare]);
+
+
 
   if (builds.length === 0) {
     return <p className="text-muted-foreground">No builds added yet.</p>;
@@ -1285,18 +1293,42 @@ export function BuildTab({
           </button>
         ))}
         {custom ? (
-          <button
-            onClick={() => setBuildId("custom")}
-            className={`rounded-full border px-4 py-1.5 text-sm transition ${
-              buildId === "custom"
-                ? "border-primary/70 bg-primary/15 text-primary"
-                : "border-border bg-secondary hover:bg-accent"
-            }`}
-          >
-            Custom
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => setBuildId("custom")}
+              className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                buildId === "custom"
+                  ? "border-primary/70 bg-primary/15 text-primary"
+                  : "border-border bg-secondary hover:bg-accent"
+              }`}
+            >
+              Custom
+            </button>
+            {buildId === "custom" && (
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = buildShareUrl(custom);
+                  try {
+                    await navigator.clipboard.writeText(url);
+                  } catch {
+                    // Fallback: ensure the address bar has the share params
+                    const path = url.replace(window.location.origin, "");
+                    window.history.replaceState(null, "", path || "?");
+                  }
+                  setCopied(true);
+                  window.setTimeout(() => setCopied(false), 2000);
+                }}
+                className="rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary hover:bg-primary/20"
+              >
+                {copied ? "Link copied!" : "Share link"}
+              </button>
+            )}
+          </>
         ) : (
           <button
+            type="button"
             onClick={() => {
               setCustom({
                 ...structuredClone(build),

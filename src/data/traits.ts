@@ -117,6 +117,16 @@ export const traits: Trait[] = [
       ],
     },
     {
+      id: "iris",
+      name: "Iris",
+      kind: "unique",
+      icon: "/icons/stats/iris.webp",
+      description: "Whenever you gain AP through a skill, gains an additional 20 AP.\nAt the start of your turn, gains [Iris · Action] for 1R. Stacks up to 30 times.",
+      effects: [
+        { stat: "startAp", type: "flat", value: 20 },
+      ],
+    },
+    {
       id: "kesak",
       name: "Kesak",
       kind: "unique",
@@ -331,6 +341,20 @@ export const traits: Trait[] = [
       ],
     },
     {
+      id: "interested-slash",
+      name: "Interested",
+      kind: "unique",
+      icon: "/icons/stats/interested.webp",
+      effects: [
+        {
+          stat: "slashBoost",
+          type: "percent",
+          value: 10,
+          condition: "maxAffection",
+        },
+      ],
+    },
+    {
       id: "interested-eletric",
       name: "Interested",
       kind: "unique",
@@ -402,6 +426,48 @@ export const traits: Trait[] = [
         - [Kinetic Momentum]: Can stack up to 3 times. 1 stack is consumed with each Basic Attack.
         - [Comfort Zone Breach]: SPD decreases by 3% (Personal space is a thing, you know...)`,
         effects: [],
+      },
+    // == Clara ==
+      {
+        id: "royal-bond-clara",
+        name: "Royal Bond",
+        kind: "unique",
+        icon: "/icons/stats/mental.webp",
+        description: `When attacking, Maximilia performs a Support ATK`,
+        effects: [],
+      },
+      {
+        id: "master-and-disciple",
+        name: "Master and Disciple",
+        kind: "unique",
+        icon: "/icons/stats/friend.webp",
+        description: `When Maximilia attacks, performs an Additional Response using [Scattering Blade]. 
+        Can perform Support ATKs outside your turn. At the start of battle, Maximilia gains 40 AP.`,
+        effects: [],
+      },
+    // == Charlotte ==
+      {
+        id: "royal-bond-charlotte",
+        name: "Royal Bond",
+        kind: "unique",
+        icon: "/icons/stats/mental.webp",
+        description: `On attack, Maximilia performs a Support ATK using [Decimation].
+
+        Decimation: Leaps at an enemy to deliver a powerful blow.
+        Leaps to an enemy within 9m, dealing Slash DMG equal to 60% of Melee ATK to enemies within a 3m radius of the landing point.`,
+        effects: [],
+      },
+      {
+        id: "nannys-heart",
+        name: "Nanny's Heart",
+        kind: "unique",
+        icon: "/icons/stats/friend.webp",
+        description: `Can perform Support ATKs and Support Counterattacks.
+        At the start of battle, Maximilia gains 40 AP.
+        Formation Cost -2.`,
+        effects: [
+          { stat: "formationCost", type: "flat", value: -2 },
+        ],
       },
     // == Dorothea ==
       {
@@ -1778,7 +1844,7 @@ export const traits: Trait[] = [
         id: "vigilante-of-justice",
         name: "Vigilante of Justice",
         kind: "unique",
-        description: `Strength +1
+        description: `Strength 1
         Vitality -1`,
         effects: [
           { stat: "str", type: "flat", value: 1 },
@@ -1791,11 +1857,11 @@ export const traits: Trait[] = [
         kind: "unique",
         description: `Activates the Level 3 passive skill [Hunter's Intuition].
           
-        [Hunter's Intuition]: At the end of a turn in which the user attacks, there is a 90% chance to trigger the [Throw Swamp Trap] follow-up skill.
+        [Hunter's Intuition]: After attacking, performs an Additional Response using [Throw Swamp Trap].
         
-        - [Throw Swamp Trap]: Throws a swamp trap at the enemy, dealing Poison DMG equal to 36% of Melee ATK and has a 65% chance to reduce the target's SPD by 40%
-        
-        Each time this skill is used, the user's Crit Rate increases by 5% , stacking up to 5 times.`,
+        - [Throw Swamp Trap]: Throws a swamp trap at the enemy, dealing Poison DMG equal to 36% of Melee ATK and creating a Poison zone with a 2m radius.
+        At the end of each turn, the zone deals Additional Poison DMG equal to 100% of Melee ATK and applies [Swamp Poison] and [Slow].
+        Up to 5 Poison zones can exist at once. When more than 5 zones are created, the oldest zone disappears.`,
         effects: [
         ],
       },
@@ -2354,6 +2420,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
+      category: ["Increases DMG Taken"],
       description: `When attacking a single target, DMG increases by 25% until the end of turn.`,
       effects: [
       ],
@@ -2364,6 +2431,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["All ATK"],
       description: `When a single attack successfully hits 3 or more enemies, All ATK increases by 30% until the end of turn.`,
       effects: [
       ],
@@ -2374,6 +2442,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critDmg-buff.webp",
+      category: ["Crit DMG"],
       description: `When attacking outside own turn Increases Crit DMG by 20%.`,
       effects: [
       ],
@@ -2384,6 +2453,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
+      category: ["Increases DMG Taken"],
       description: `DMG increases based on target's missing HP, up to 33%.`,
       effects: [
       ],
@@ -2394,6 +2464,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
+      category: ["Increases DMG Taken"],
       description: `DMG increases by 20% when attacking an enemy at 100% HP.`,
       effects: [
       ],
@@ -2404,6 +2475,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critDmg-buff.webp",
+      category: ["Crit DMG"],
       description: `When attacking, each 1% of Crit Rate exceeding 100% increases Crit DMG by 1%, up to 50%.`,
       effects: [
       ],
@@ -2414,6 +2486,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["Additional DMG Boost"],
       description: `Additional DMG Boost increases based on base Accuracy. For Every 100 Accuracy, Additional DMG Boost increases, by 10%, up to 50%`,
       effects: [
       ],
@@ -2424,6 +2497,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/crit-buff.webp",
+      category: ["Additional Pierce DMG"],
       description: `When Attacking a target for the first time, deals additional Pierce DMG equal to 200% of combined All ATK. Targets that have already taken DMG from this Effect cannot be affected by it again.`,
       effects: [
       ],
@@ -2434,6 +2508,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critDmg-buff.webp",
+      category: ["Crit Rate", "Crit DMG"],
       description: `At the Start of any turn, Crit Rate Increases by 5% and Crit DMG by 10%. These bonuses expire at the end of your turn.`,
       effects: [
       ],
@@ -2444,6 +2519,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["Increases DMG Taken"],
       description: `DMG dealt and DMG taken increase by 20%.`,
       effects: [
       ],
@@ -2454,6 +2530,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["All ATK"],
       description: `AP cost of all skills increases by 15%, and All ATK increases by 30%.`,
       effects: [
       ],
@@ -2464,6 +2541,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["All ATK"],
       description: `When attacking, All ATK temporarily increases based on the distance traveled, up to 200% at 10m.`,
       effects: [
       ],
@@ -2474,7 +2552,8 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
-      description: `When attacking a target affected by [Stun] or [Taunt], deals additional Pierce DMG equal to 250 of Physical DEF. This DMG can only occur one per turn.`,
+      category: ["Additional Pierce DMG"],
+      description: `When attacking a target affected by [Stun] or [Taunt], deals Additional Pierce DMG equal to 250 of Physical DEF. This DMG can only occur one per turn.`,
       effects: [
       ],
     },
@@ -2484,7 +2563,8 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
-      description: `Each attack increases All ATK and all Elemental Boost by 8% until the end of turn.`,
+      category: ["All ATK", "Elemental Boost"],
+      description: `Each attack increases All ATK and Elemental Boost by 8% until the end of turn.`,
       effects: [
       ],
     },
@@ -2494,6 +2574,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/attack-buff.webp",
+      category: ["All ATK"],
       description: `When Attacking, increases All ATK based on own lost HP, upto 100%.`,
       effects: [
       ],
@@ -2504,6 +2585,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
+      category: ["Crit Rate"],
       description: `When attacking while you have a Shield, Crit Rate increases by 25%.`,
       effects: [
       ],
@@ -2514,6 +2596,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/crit-buff.webp",
+      category: ["Additonal Slash DMG"],
       description: `On Weak Point Attacks, deals an additional Slash DMG equal to 75% of combined All ATK. This DMG increases based on you Crit DMG. This DMG can only occur once per turn.`,
       effects: [
       ],
@@ -2524,6 +2607,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/shield-buff.webp",
+      category: ["Elemental Boost"],
       description: `For every 100 base Max HP, increases Elemental Boost by 1% up to 30%.`,
       effects: [
       ],
@@ -2534,6 +2618,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/shield-buff.webp",
+      category: ["Melee ATK"],
       description: `When Attacking, Melee ATK increases by 100% of Physical DEF until the end of turn, up to a maximum increase of 1000.`,
       effects: [
       ],
@@ -2544,6 +2629,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/critRate-buff.webp",
+      category: ["Increases DMG Taken"],
       description: `On a successful hit, executes enemies with less than 12% HP. This effect does not apply to powerful enemies.`,
       effects: [
       ],
@@ -2554,7 +2640,9 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/allAtk.webp",
-      description: `if no AP was Spent on movement during the current turn, All ATK, Crit Rate, and Accuracy increase by 30% until the end of your next turn.`,
+      category: ["All ATK", "Crit Rate", "Accuracy"],
+      description: `if no AP was Spent on movement during the current turn,
+      All ATK, Crit Rate, and Accuracy increase by 30% until the end of your next turn.`,
       effects: [
       ],
     },
@@ -2564,6 +2652,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["Decreases DMG Taken"],
       description: `During Battle, DMG taken decreases by 30%.`,
       effects: [
       ],
@@ -2574,6 +2663,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["All DEF", "Aggro Adjustment"],
       description: `Each time you are hit, all DEF permanently increases by 100 and aggroAdj modifier increases by 5. Stacks up to 20 times.`,
       effects: [
       ],
@@ -2584,6 +2674,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["Shield"],
       description: `At the Start of each Round, gains a Barrier equal to 50% of Max HP for 1 Round.`,
       effects: [
       ],
@@ -2594,6 +2685,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["Healing", "All DEF"],
       description: `Once per battle, when taking fatal damage, nullifies that damage and fully recovers HP. Afterwards, increases All DEF by 1,000 for 1 Round.`,
       effects: [
       ],
@@ -2604,6 +2696,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["Reduces All ATK", "Max HP"],
       description: `During battle, reduces All ATK by 20% but increases Max HP by 40%.`,
       effects: [
       ],
@@ -2614,6 +2707,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["Weak Point"],
       description: `During battle, reduces Weak Point angle by 360°.`,
       effects: [
       ],
@@ -2624,6 +2718,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/reflect.webp",
+      category: ["Counterattack"],
       description: `On a successful Block, always Counterattacks and increases Counterattack DMG by 100% and Range by 2m.`,
       effects: [
       ],
@@ -2634,6 +2729,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["All DEF", "AP"],
       description: `When attacked by a Taunted enemy, All DEF temporarily increases by 1,000 and you gain 15 AP.`,
       effects: [
       ],
@@ -2644,7 +2740,8 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/reflect.webp",
-      description: `When hit, deals additional Slash DMG equal to 100% of Physical DEF to the attacker. This DMG can only occur once per turn.`,
+      category: ["Additional Slash DMG"],
+      description: `When hit, deals Additional Slash DMG equal to 100% of Physical DEF to the attacker. This DMG can only occur once per turn.`,
       effects: [
       ],
     },
@@ -2654,6 +2751,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/defend-buff.webp",
+      category: ["Immune CC"],
       description: `Becomes immune to [Stun], [Taunt], Push and Pull effects.`,
       effects: [
       ],
@@ -2664,6 +2762,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/blood.webp",
+      category: ["Healing"],
       description: `Gains 5% Lifesteal.`,
       effects: [
       ],
@@ -2674,6 +2773,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/reflect.webp",
+      category: ["Counterattack"],
       description: `Reflects 1,000% of damage taken.`,
       effects: [
       ],
@@ -2684,6 +2784,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["AP"],
       description: `Reduces the AP cost of all skills by 10%.`,
       effects: [
       ],
@@ -2694,6 +2795,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["AP"],
       description: `When attacking, refunds 15% of the AP spent on the skill. Activates up to 3 times per round.`,
       effects: [
       ],
@@ -2704,6 +2806,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["AP"],
       description: `On a successful hit, gains AP. Can activate up 15 times per round.`,
       effects: [
       ],
@@ -2714,6 +2817,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/allAtk.webp",
+      category: ["All ATK", "Accuracy", "Evade", "SPD", "AP Recovery", "Crit Rate", "Crit DMG", "All DEF"],
       description: `For each Round elapsed, increases All ATK, Accuracy, Evade, SPD, AP Recovery, Crit Rate, and Crit DMG by 10%, and All DEF by 100.`,
       effects: [
       ],
@@ -2724,7 +2828,8 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
-      description: `AP Rcovery increases as base SPD decreases. Grants no bonus at 110 SPD or higher and increases AP Recovery by up 60 at 70 SPD.`,
+      category: ["AP Recovery"],
+      description: `AP Recovery increases as base SPD decreases. Grants no bonus at 110 SPD or higher and increases AP Recovery by up 60 at 70 SPD.`,
       effects: [
       ],
     },
@@ -2734,6 +2839,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/allAtk.webp",
+      category: ["Melee ATK", "Slash Boost", "Crit Rate", "Crit DMG"],
       description: `Each successful Evade permanently increases Melee ATK, Slash Boost, Crit Rate, and Crit DMG by 7%. Stacks up to 10 times.`,
       effects: [
       ],
@@ -2744,6 +2850,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["AP"],
       description: `When hit, all other allies gain 10 AP. Each ally can benefit from this effect up to 6 times per round, shared across all units equipped with this effect.`,
       effects: [
       ],
@@ -2754,6 +2861,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/elemental.webp",
+      category: ["Elemental Boost"],
       description: `Using a Support Skill permanently increases all allies' Elemental Boost by 12%. Does not stack with the same Effect.`,
       effects: [
       ],
@@ -2764,6 +2872,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/elemental.webp",
+      category: ["Reduces All DEF"],
       description: `On a successful hit, reduces the target's all DEF by 100. Stacks up to 5 times.`,
       effects: [
       ],
@@ -2774,6 +2883,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/elemental.webp",
+      category: ["Increase DMG Taken"],
       description: `Increases DMG taken by all enemies within a 5m radius by 15%. Does not stack with the same effect.`,
       effects: [
       ],
@@ -2784,6 +2894,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support-buff.webp",
+      category: ["AP"],
       description: `Each round, gains additional AP equal to 30% of own AP Recovery`,
       effects: [
       ],
@@ -2794,6 +2905,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/heal-buff.webp",
+      category: ["Healing"],
       description: `Increases Healing Done and Healing Received by 50%`,
       effects: [
       ],
@@ -2804,6 +2916,7 @@ export const traits: Trait[] = [
       kind: "general",
       grade: 7,
       icon: "/icons/stats/support.webp",
+      category: ["Healing"],
       description: `Using a Support Skill restores HP to all allies equal to 30% of your Magic ATK. Activates up to 3 time per round.`,
       effects: [
       ],

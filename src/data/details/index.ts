@@ -4,6 +4,8 @@ import { araha } from "./araha";
 import { bella } from "./bella";
 import { berga } from "./berga";
 import { canisk } from "./canisk";
+import { charlotte } from "./charlotte";
+import { clara } from "./clara";
 import { cora } from "./cora";
 import { delia } from "./delia";
 import { dorothea } from "./dorothea";
@@ -94,6 +96,8 @@ const details: Record<string, CharacterDetails> = {
   bella: bella,
   berga: berga,
   canisk: canisk,
+  charlotte: charlotte,
+  clara: clara,
   cora: cora,
   delia: delia,
   dorothea: dorothea,

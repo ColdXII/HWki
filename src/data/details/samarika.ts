@@ -68,47 +68,47 @@ export const samarika: CharacterDetails = {
   builds: [
     {
       id: "late-game-1",
-      name: "Late Game 1",
+      name: "Late Game 1: DemiGod",
       recommended: true,
-      note: "Substats Priority: \n1. Crit Rate (60%)\n2. Evade\n3. Crit Damage",
+      note: "Substats Priority: \n1. Evade",
       weapon: { id: "nocturnal-watcher", level: 60, dupe: 5 },
       stigmas: [
         {
-          set: "jesters-mask-ex",
+          set: "reckoning-of-sin-ex",
           slot: "top",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
         {
-          set: "jesters-mask-ex",
+          set: "reckoning-of-sin-ex",
           slot: "left",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
         {
-          set: "jesters-mask-ex",
+          set: "reckoning-of-sin-ex",
           slot: "bottom",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
         {
-          set: "jesters-mask-ex",
+          set: "reckoning-of-sin-ex",
           slot: "right",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
@@ -116,23 +116,23 @@ export const samarika: CharacterDetails = {
       ],
       generalTraits: [],
       might: [
-        { id: "pursuit", level: 5 },
+        { id: "distortion", level: 5 },
         { id: "shattering", level: 5, optional: true },
       ],
     },
     {
       id: "late-game-2",
-      name: "Late Game 2",
-      note: "Substats Priority: \n1. Crit Rate (60%)\n2. Evade\n3. Crit Damage",
+      name: "Late Game 2: DemiGod",
+      note: "Substats Priority: \n1. Evade",
       weapon: { id: "nocturnal-watcher", level: 60, dupe: 5 },
       stigmas: [
         {
-          set: "jupiter-ex",
+          set: "reckoning-of-sin-ex",
           slot: "top",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
@@ -141,27 +141,27 @@ export const samarika: CharacterDetails = {
           slot: "left",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
         {
-          set: "jesters-mask-ex",
+          set: "the-knight-of-seven-petals",
           slot: "bottom",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
         },
         {
-          set: "jupiter-ex",
+          set: "the-blacksmith-gods-blessing",
           slot: "right",
           level: 25,
           subs: [
-            { stat: "critRate", type: "percent", value: 5 },
+            { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
             { stat: "evade", type: "percent", value: 5 },
           ],
@@ -169,7 +169,7 @@ export const samarika: CharacterDetails = {
       ],
       generalTraits: [],
       might: [
-        { id: "pursuit", level: 5 },
+        { id: "distortion", level: 5 },
         { id: "shattering", level: 5, optional: true },
       ],
     },
@@ -246,14 +246,14 @@ export const samarika: CharacterDetails = {
       type: "Passive",
       icon: "/skills/samarika/p.webp",
       description: `Increases SPD by {spd}. Additionally, when attacking, temporarily increases Melee ATK based on the straight-line distance moved.
-      At 10 m, Melee ATK increases by up to {meleeAtk}%.`,
+      At 10m, Melee ATK increases by up to {meleeAtk}%.`,
       values: {
         spd: [20, 23, 26, 29, 32, 35, 38, 41, 44, 47],
         meleeAtk: [60, 66, 72, 78, 84, 90, 96, 102, 108, 114],
       },
     },
     {
-      id: "swamp-s-arrest",
+      id: "swamps-arrest",
       name: "Swamp's Arrest",
       type: "Active",
       ap: 60,
@@ -261,9 +261,11 @@ export const samarika: CharacterDetails = {
       icon: "/skills/samarika/s1.webp",
       description: `Leaps over the target while throwing a swamp trap.
       Deals Slash DMG equal to {damage}% of Melee ATK and has a {chance}% chance to apply [Slow] effect for 2R.
+      Then gains [Beast of the Night] for 1R.
       Weak Point attacks cannot be performed with this skill.
 
-      - [Slow]: Reduces SPD by 40%.`,
+      - [Slow]: Reduces SPD by 40%.
+      - [Beast of the Night]: Increases Evade by {evade}%.`,
       damage: {
         stat: "meleeAtk",
         percent: [100, 110, 120, 130, 140, 150, 160, 170, 180, 190],
@@ -271,6 +273,7 @@ export const samarika: CharacterDetails = {
       },
       values: {
         chance: [50, 55, 60, 65, 70, 75, 80, 85, 90, 100],
+        evade: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
       },
     },
     {
@@ -281,13 +284,11 @@ export const samarika: CharacterDetails = {
       cooldown: 2,
       icon: "/skills/samarika/s2.webp",
       description: `Leaps low toward the enemy, slashing past them with a deadly dual strike from both Harpes.
-      Deals Slash DMG equal to {damage}% of Melee ATK as the user vaults over the target.
-
-      If the target is afflicted with [Slow], deals Additional Slash DMG equal to {damage2}% of the user's combined Melee ATK and Base Evade.
-
+      Deals Slash DMG equal to {damage}% of Melee ATK while vaulting over the target.
+      Against a target affected by [Slow], deals Additional Slash DMG equal to {damage2}% of the combined Melee ATK and Evade.
+      
       [SIGNATURE WEAPON EFFECT]:
-      When successfully hitting an enemy afflicted with [Slow] during your turn, deal Additional Poison DMG equal to 9% of Base Melee ATK × the total AP spent on skills that turn. This Additional DMG can Crit.
-      The Additional Slash DMG dealt by [Fang of the Swamp] can also Crit. After using this skill, its cooldown is reduced by 2 rounds and you recover 55 AP. Cooldown reduction and AP recovery effect can trigger once every 2 rounds.`,
+      During battle, after using [Fang of the Swamp], reduces its cooldown by 2R and refunds 55 AP. The cooldown reduction and AP refund can activate up to 2 times per round.`,
       damage: [
         {
           stat: "meleeAtk",
@@ -307,19 +308,23 @@ export const samarika: CharacterDetails = {
     effect: {
       name: "Shadow of All Creation",
       icon: "/skills/samarika/shadow-of-all-creation.webp",
-      description: `During battle, your Melee ATK increases by {meleeAtk}%.
-      When attacking an enemy affected by [Slow], Slash Boost, Poison Boost, and Crit DMG increase by {buff}%, and you gain [Shadow Veil] for 1R.
+      description: `During battle, increases All ATK by {allAtk}% of Base Evade.
+      When attacking a target affected by[Slow], the following effects activate:
 
-      [Shadow Veil]:
-      While active, your attacks ignore all Counterattacks. Evade increases by {evade}% and Crit DMG increases by {critDmg}% respectively.
-      Upon successfully evading an attack, performs a Support Counterattack using [Throw Swamp Trap] and gains {ap} AP. When making a single-target attack, DMG dealt increases by {dmgIncrease}%.`,
+      Until the end of the turn, increases Slash Boost, Poison Boost, and Crit DMG by {buff}% of Base Evade and performs a Support ATK.
+      Refunds 50% of the AP spent on the skill and reduces the cooldown of all skills by 1R.
+      If the attack targeted a single enemy, additionally increases Final DMG by {finalDmg}% until the end of the turn.
+
+      Gains [Shadow Veil] for 1R.
+      
+      - [Shadow Veil]: While active, your attacks ignore all Counterattacks, increases Evasion by {evade}% and Crit DMG by {critDmg}%. On a successful Evade, gains {ap} AP.`,
       values: {
-        meleeAtk: [50, 55, 60, 65, 70, 75, 80],
-        buff: [30, 33, 36, 39, 42, 45, 48],
-        evade: [100, 110, 120, 130, 140, 150, 160],
-        critDmg: [30, 36, 42, 48, 54, 60, 66],
+        allAtk: [30, 60, 90, 120, 150, 180, 210],
+        buff: [20, 25, 30, 35, 40, 45, 50],
+        finalDmg: [30, 60, 90, 120, 150, 180, 210],
+        critDmg: [30, 60, 90, 120, 150, 180, 210],
+        evade: [30, 60, 90, 120, 150, 180, 210],
         ap: [4, 5, 6, 7, 8, 9, 10],
-        dmgIncrease: [40, 48, 56, 64, 72, 80, 88],
       },
     },
   },
