@@ -36,14 +36,12 @@ export function CustomBuildProvider({ children }: { children: ReactNode }) {
 
   // Load once from ?b=
   useEffect(() => {
-    const raw = searchParams.get("b");
-    const decoded = decodeBuild(raw);
+    const decoded = decodeBuild(searchParams.get("b"));
     if (decoded) {
       setCustomState(decoded);
       setFromShare(true);
     }
     setReady(true);
-    // only on first mount / when the share param appears
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -52,11 +50,11 @@ export function CustomBuildProvider({ children }: { children: ReactNode }) {
       setCustomState(b);
       setFromShare(false);
 
-      // Keep the address bar in sync so the link is always shareable
       const params = new URLSearchParams(searchParams.toString());
       if (b) {
-        params.set("tab", "build");
         params.set("b", encodeBuild(b));
+        // Keep the URL short — Build tab is implied by ?b=
+        params.delete("tab");
       } else {
         params.delete("b");
       }
@@ -66,7 +64,6 @@ export function CustomBuildProvider({ children }: { children: ReactNode }) {
     [pathname, router, searchParams],
   );
 
-  // Avoid flashing the wrong build before ?b= is read
   if (!ready) return null;
 
   return (

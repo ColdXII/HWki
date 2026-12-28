@@ -11,24 +11,35 @@ export function CharacterTabs({ tabs }: { tabs: Tab[] }) {
   const pathname = usePathname();
 
   const fromUrl = searchParams.get("tab");
+  // Shared custom builds use ?b= only — open Build tab automatically
+  const hasShare = !!searchParams.get("b");
   const initial =
-    fromUrl && tabs.some((t) => t.key === fromUrl) ? fromUrl : tabs[0].key;
+    fromUrl && tabs.some((t) => t.key === fromUrl)
+      ? fromUrl
+      : hasShare && tabs.some((t) => t.key === "build")
+        ? "build"
+        : tabs[0].key;
 
   const [active, setActive] = useState(initial);
 
-  // Follow ?tab= when it changes (e.g. shared link)
   useEffect(() => {
     if (fromUrl && tabs.some((t) => t.key === fromUrl) && fromUrl !== active) {
       setActive(fromUrl);
+    } else if (!fromUrl && hasShare && active !== "build") {
+      setActive("build");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fromUrl]);
+  }, [fromUrl, hasShare]);
 
   const open = (key: string) => {
     setActive(key);
     const params = new URLSearchParams(searchParams.toString());
-    if (key === tabs[0].key) params.delete("tab");
-    else params.set("tab", key);
+    // Don't force tab= into the URL when a share code is present (keeps link pretty)
+    if (key === tabs[0].key || (hasShare && key === "build")) {
+      params.delete("tab");
+    } else {
+      params.set("tab", key);
+    }
     const q = params.toString();
     router.replace(q ? `${pathname}?${q}` : pathname, { scroll: false });
   };

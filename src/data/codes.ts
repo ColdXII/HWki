@@ -14,6 +14,60 @@ export type RedeemCode = {
 // Newest first is nice, but the page sorts them anyway
 export const codes: RedeemCode[] = [
   {
+    code: "crowncast1221",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "FairyNet Multi-Search Ticket", amount: 3 },
+    ],
+  },
+  {
+    code: "winterpalacex",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "Ch5 Vanguards Selector", amount: 1 },
+      { name: "Large Rift Stone Box", amount: 5 },
+      { name: "Legendary Memory-Forged Equipment", amount: 5 },
+      { name: "Queen's Tiara", amount: 5 },
+    ],
+  },
+  {
+    code: "maxinmaids",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "Ch5 Weapons Selector", amount: 1 },
+      { name: "Paint of Alteration", amount: 3 },
+      { name: "Soul Shear", amount: 2 },
+      { name: "Large Sacred Blood Paint Box", amount: 5 },
+    ],
+  },
+  {
+    code: "crowncast1221e",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "FairyNet Multi-Search Ticket", amount: 3 },
+    ],
+  },
+  {
+    code: "winterpalacexe",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "Ch5 Vanguards Selector", amount: 1 },
+      { name: "Large Rift Stone Box", amount: 5 },
+      { name: "Legendary Memory-Forged Equipment", amount: 5 },
+      { name: "Queen's Tiara", amount: 5 },
+    ],
+  },
+  {
+    code: "maxinmaidse",
+    expires: "2027-01-31",
+    rewards: [
+      { name: "Ch5 Weapons Selector", amount: 1 },
+      { name: "Paint of Alteration", amount: 3 },
+      { name: "Soul Shear", amount: 2 },
+      { name: "Large Sacred Blood Paint Box", amount: 5 },
+    ],
+  },
+  {
     code: "in100HWDR",
     expires: "2026-12-31",
     rewards: [
